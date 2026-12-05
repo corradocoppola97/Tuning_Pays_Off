@@ -1,0 +1,54 @@
+# Optimizer hyperparameters of the study.
+#   default : Table 3 (values from the TensorFlow documentation, except where noted)
+#   tuned   : Table 3, values in brackets (found by grid search on UC Merced + Baseline)
+#   grid    : Table 6, ranges explored by the grid search
+# Keys are the keyword arguments of the corresponding tf.keras optimizer.
+
+default:
+  # NOTE: Table 3 lists eta = 1e-2 as the *default* of RMSProp (the Keras default is 1e-3).
+  # We follow the paper's table. The legacy code used RMSprop() (= 1e-3) for "default".
+  SGD:      {learning_rate: 0.01,  momentum: 0.0, nesterov: false}
+  Adam:     {learning_rate: 0.001, beta_1: 0.9, beta_2: 0.999, epsilon: 1.0e-07, amsgrad: false}
+  Adamax:   {learning_rate: 0.001, beta_1: 0.9, beta_2: 0.999, epsilon: 1.0e-07}
+  Nadam:    {learning_rate: 0.001, beta_1: 0.9, beta_2: 0.999, epsilon: 1.0e-07}
+  RMSprop:  {learning_rate: 0.01,  rho: 0.9, momentum: 0.0, epsilon: 1.0e-07, centered: false}
+  Adadelta: {learning_rate: 0.001, rho: 0.95, epsilon: 1.0e-07}
+  Adagrad:  {learning_rate: 0.001, initial_accumulator_value: 0.1, epsilon: 1.0e-07}
+  FTRL:     {learning_rate: 0.001, initial_accumulator_value: 0.1, l1_regularization_strength: 0.0, l2_regularization_strength: 0.0}
+
+tuned:
+  # NOTE: the legacy scripts used SGD(lr=0.01, momentum=0.0) for "SGD_opt"; Table 3 states
+  # lr = 0.1, momentum = 0.9. We follow the paper's table.
+  SGD:      {learning_rate: 0.1,   momentum: 0.9, nesterov: false}
+  Adam:     {learning_rate: 0.001, beta_1: 0.9, beta_2: 0.9999, epsilon: 1.0e-08, amsgrad: true}
+  Adamax:   {learning_rate: 0.001, beta_1: 0.6, beta_2: 0.99, epsilon: 1.0e-06}
+  Nadam:    {learning_rate: 0.001, beta_1: 0.99, beta_2: 0.99, epsilon: 1.0e-06}
+  RMSprop:  {learning_rate: 0.001, rho: 0.9, momentum: 0.0, epsilon: 1.0e-06, centered: false}
+
+grid:
+  Adam:
+    learning_rate: [1.0e-2, 1.0e-3, 1.0e-4]
+    beta_1: [0.6, 0.9, 0.99]
+    beta_2: [0.99, 0.999, 0.9999]
+    epsilon: [1.0e-6, 1.0e-7, 1.0e-8]
+    amsgrad: [false, true]
+  Adamax:
+    learning_rate: [1.0e-2, 1.0e-3, 1.0e-4]
+    beta_1: [0.6, 0.9, 0.99]
+    beta_2: [0.99, 0.999, 0.9999]
+    epsilon: [1.0e-6, 1.0e-7, 1.0e-8]
+  Nadam:
+    learning_rate: [1.0e-2, 1.0e-3, 1.0e-4]
+    beta_1: [0.6, 0.9, 0.99]
+    beta_2: [0.99, 0.999, 0.9999]
+    epsilon: [1.0e-6, 1.0e-7, 1.0e-8]
+  RMSprop:
+    learning_rate: [1.0e-2, 1.0e-3, 1.0e-4]
+    momentum: [0.0, 0.5, 0.9]
+    rho: [0.6, 0.9, 0.99]
+    epsilon: [1.0e-6, 1.0e-7, 1.0e-8]
+    centered: [false, true]
+  SGD:
+    learning_rate: [1.0e-1, 1.0e-2, 1.0e-3, 1.0e-4]
+    momentum: [0.0, 0.5, 0.9]
+    nesterov: [false, true]

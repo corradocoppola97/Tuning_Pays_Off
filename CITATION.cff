@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Tuning parameters of deep neural network training algorithms pays off: a computational study"
+authors:
+  - {family-names: Coppola, given-names: Corrado}
+  - {family-names: Papa, given-names: Lorenzo}
+  - {family-names: Boresta, given-names: Marco}
+  - {family-names: Amerini, given-names: Irene}
+  - {family-names: Palagi, given-names: Laura}
+doi: 10.1007/s11750-024-00683-x
+journal: TOP
+volume: 32
+start: 579
+end: 620
+year: 2024

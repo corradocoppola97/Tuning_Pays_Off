@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tuning-pays-off"
+version = "1.0.0"
+description = "Reproduction code: Tuning parameters of deep neural network training algorithms pays off"
+requires-python = ">=3.8"
+dependencies = ["numpy", "pandas", "matplotlib", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+tf = ["tensorflow==2.9.3", "tensorflow-probability==0.17.0", "tensorflow-datasets==4.6.0"]
+
+[tool.setuptools]
+packages = ["tuning_pays_off", "tuning_pays_off.analysis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

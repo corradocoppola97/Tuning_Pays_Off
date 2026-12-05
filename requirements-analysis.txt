@@ -1,0 +1,6 @@
+# Enough to plan experiments and to build tables/figures from existing results (no TensorFlow).
+numpy
+pandas
+matplotlib
+PyYAML>=6.0
+pytest

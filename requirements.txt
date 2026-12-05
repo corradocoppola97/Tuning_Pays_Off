@@ -1,0 +1,15 @@
+# Environment of the original study: TensorFlow 2.x with classic Keras (legacy stack).
+# Python 3.9 or 3.10 is required by TensorFlow 2.9.  The versions were chosen to match the APIs
+# used by the original scripts; they have NOT been verified against the paper's machine.
+tensorflow==2.9.3
+keras==2.9.0
+tensorflow-probability==0.17.0
+tensorflow-datasets==4.6.0
+protobuf<3.20
+numpy==1.23.5
+pandas==1.5.3
+matplotlib==3.6.3
+PyYAML>=6.0
+scipy==1.10.1
+pyarrow
+pillow
